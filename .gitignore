@@ -1,0 +1,11 @@
+__pycache__/
+*.pyc
+.wrangler/
+node_modules/
+questions_src/*.html
+questions_src/*.pdf
+questions_src/*.docx
+questions_src/*.jpg
+questions_src/*.xml
+questions_src/*.txt
+deploy/

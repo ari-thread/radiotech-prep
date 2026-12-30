@@ -1,0 +1,20 @@
+# Radio Tech Field Prep
+
+> Radio Tech Field Prep is an independent study site for the FCC Amateur Radio Technician Class (Element 2) exam. It uses the official NCVEC 2026–2030 Technician question pool (effective July 1, 2026 through June 30, 2030, with the February 19, 2026 errata). The exam has 35 questions, and 26 correct are needed to pass.
+
+The official questions are published free by the NCVEC Question Pool Committee, which released the pool into the public domain. This site is not affiliated with or endorsed by the FCC, the NCVEC, or the ARRL.
+
+## Study app
+
+- [Radio Tech Field Prep app](https://radiotech-prep.pages.dev/): Free 10-question diagnostic, 140 free practice questions, and review of missed free questions. Radio Tech Pro ($9 one-time) unlocks all 409 questions in the app, unlimited 35-question exam simulations, full missed-question and weak-subelement review, and progress history.
+
+## Free study pages
+
+- [Technician practice test for the 2026–2030 pool](https://radiotech-prep.pages.dev/technician-practice-test-2026)
+- [All 409 official Technician questions and answers](https://radiotech-prep.pages.dev/technician-question-bank)
+- [Technician class study guide](https://radiotech-prep.pages.dev/technician-study-guide)
+- [Technician band privileges and band plan](https://radiotech-prep.pages.dev/technician-band-plan)
+- [Ham radio calculators](https://radiotech-prep.pages.dev/ham-radio-calculators)
+- [The 2026–2030 Technician pool and its errata](https://radiotech-prep.pages.dev/2026-2030-pool-changes)
+- [FCC Part 97 rules summary](https://radiotech-prep.pages.dev/fcc-part-97-rules-summary)
+- [Sources](https://radiotech-prep.pages.dev/sources)

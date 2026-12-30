@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ham Radio Calculators: Wavelength, Dipole, Ohm&#x27;s Law, dB</title>
+<meta name="description" content="Free ham radio calculators: frequency to wavelength, half-wave dipole length, Ohm&#x27;s law and power from any two values, and decibel power ratios.">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#0d1b2a">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Ham Radio Calculators: Wavelength, Dipole, Ohm&#x27;s Law, dB">
+<meta property="og:description" content="Free ham radio calculators: frequency to wavelength, half-wave dipole length, Ohm&#x27;s law and power from any two values, and decibel power ratios.">
+<meta property="og:site_name" content="Radio Tech Field Prep">
+<meta property="og:image" content="https://radiotech-prep.pages.dev/img/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="./favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="./styles.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Article",
+   "headline": "Ham radio calculators",
+   "description": "Free ham radio calculators: frequency to wavelength, half-wave dipole length, Ohm's law and power from any two values, and decibel power ratios.",
+   "mainEntityOfPage": "https://radiotech-prep.pages.dev/ham-radio-calculators",
+   "url": "https://radiotech-prep.pages.dev/ham-radio-calculators",
+   "datePublished": "2026-12-30",
+   "dateModified": "2026-12-30",
+   "inLanguage": "en",
+   "author": {
+    "@type": "Organization",
+    "name": "Radio Tech Field Prep",
+    "url": "https://radiotech-prep.pages.dev/"
+   },
+   "publisher": {
+    "@type": "Organization",
+    "name": "Radio Tech Field Prep",
+    "url": "https://radiotech-prep.pages.dev/"
+   }
+  }
+ ]
+}
+</script>
+<link rel="canonical" href="https://radiotech-prep.pages.dev/ham-radio-calculators"><meta property="og:url" content="https://radiotech-prep.pages.dev/ham-radio-calculators">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar"><div class="top-inner" style="padding-bottom:10px"><a class="brand" href="./index.html"><span class="brand-mark">RT</span><span>RADIO TECH FIELD PREP</span></a><nav class="main-nav" aria-label="Study pages"><a href="./technician-practice-test-2026.html">Practice test</a><a href="./technician-question-bank.html">Question bank</a><a href="./technician-study-guide.html">Study guide</a><a href="./technician-band-plan.html">Band plan</a><a href="./ham-radio-calculators.html">Calculators</a><a href="./index.html">Study app</a></nav></div></header>
+<main class="guide" id="main">
+<p class="kicker">FREE TOOLS</p>
+<h1>Ham radio calculators</h1>
+<p class="lede">Wavelength and frequency, half-wave dipole length, Ohm's law and power, and decibels, with the formulas shown.</p>
+
+<p>Four free calculators for Technician study and everyday station use. Wavelength uses the speed of light, 299,792,458 meters per second. Results update as you type.</p>
+<section class="calc" id="wavelength"><h2>Wavelength and frequency</h2>
+<p>Wavelength = speed of light ÷ frequency. Enter a frequency, or a wavelength to find the frequency.</p>
+<div class="calc-grid">
+<label for="wl-value">Value<input id="wl-value" type="number" inputmode="decimal" step="any" value="146.52"></label>
+<label for="wl-unit">This value is<select id="wl-unit"><option value="mhz">Frequency in MHz</option><option value="khz">Frequency in kHz</option><option value="m">Wavelength in meters</option><option value="ft">Wavelength in feet</option></select></label>
+</div><output class="out" id="wl-out" for="wl-value wl-unit"></output>
+<p class="fine">The common rule of thumb, wavelength in meters ≈ 300 ÷ frequency in MHz, is a rounded version of the same formula.</p></section>
+
+<section class="calc" id="dipole"><h2>Half-wave dipole length</h2>
+<p>A half-wave dipole is about half a wavelength long. In practice it is a little shorter than the free-space half wavelength, and 468 ÷ frequency in MHz gives a common estimate in feet. The exact length depends on the wire, height and surroundings, so cut it long and trim.</p>
+<div class="calc-grid"><label for="dp-freq">Frequency in MHz<input id="dp-freq" type="number" inputmode="decimal" step="any" value="28.4"></label></div>
+<output class="out" id="dp-out" for="dp-freq"></output></section>
+
+<section class="calc" id="ohms"><h2>Ohm's law and power</h2>
+<p>Enter any two of voltage (E, volts), current (I, amperes), resistance (R, ohms) and power (P, watts). Ohm's law: E = I × R. Power: P = E × I.</p>
+<div class="calc-grid">
+<label for="oh-e">Voltage E (volts)<input id="oh-e" type="number" inputmode="decimal" step="any" value="13.8"></label>
+<label for="oh-i">Current I (amperes)<input id="oh-i" type="number" inputmode="decimal" step="any" value="10"></label>
+<label for="oh-r">Resistance R (ohms)<input id="oh-r" type="number" inputmode="decimal" step="any"></label>
+<label for="oh-p">Power P (watts)<input id="oh-p" type="number" inputmode="decimal" step="any"></label>
+</div><output class="out" id="oh-out"></output></section>
+
+<section class="calc" id="db"><h2>Decibels (power)</h2>
+<p>For power, dB = 10 × log10(power ratio). A ratio of 2 is about 3 dB, and a ratio of 10 is 10 dB.</p>
+<div class="calc-grid">
+<label for="db-mode">Calculate<select id="db-mode"><option value="ratio">dB from a power ratio</option><option value="db">Power ratio from dB</option><option value="powers">dB from two powers</option></select></label>
+<label for="db-value">Power ratio, dB, or output power (W)<input id="db-value" type="number" inputmode="decimal" step="any" value="2"></label>
+<label for="db-ref">Reference power (W), for two powers<input id="db-ref" type="number" inputmode="decimal" step="any" value="1"></label>
+</div><output class="out" id="db-out"></output></section>
+<p class="fine">These calculators are study aids. Check antenna and safety decisions with measurements.</p>
+
+
+<section><h2>More Technician study pages</h2><ul>
+<li><a href="./index.html">Radio Tech Field Prep study app</a></li>
+<li><a href="./technician-practice-test-2026.html">Technician practice test for the 2026–2030 pool</a></li>
+<li><a href="./technician-question-bank.html">All 409 official Technician questions and answers</a></li>
+<li><a href="./technician-study-guide.html">Technician class study guide</a></li>
+<li><a href="./technician-band-plan.html">Technician band privileges and band plan</a></li>
+<li><a href="./ham-radio-calculators.html">Ham radio calculators</a></li>
+<li><a href="./2026-2030-pool-changes.html">The 2026–2030 Technician pool and its errata</a></li>
+<li><a href="./fcc-part-97-rules-summary.html">FCC Part 97 rules summary</a></li>
+<li><a href="./sources.html">Sources</a></li>
+</ul></section>
+</main>
+<footer class="footer"><div><strong>RADIO TECH FIELD PREP</strong><p>Independent study aid. Not affiliated with or endorsed by the FCC, the NCVEC, or the ARRL. The 2026–2030 Technician question pool is released into the public domain by the NCVEC Question Pool Committee. Sources last checked December 30, 2026. <a href="./sources.html">Sources</a></p></div></footer>
+<script src="./calc.js"></script>
+</body>
+</html>

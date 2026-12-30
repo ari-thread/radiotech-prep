@@ -1,0 +1,13 @@
+{
+ "site": "radiotech-prep",
+ "constants": {
+  "speed_of_light_m_s": 299792458,
+  "meters_per_foot": 0.3048
+ },
+ "operations": {
+  "wavelength": "wavelength_m = 299792458 / frequency_hz",
+  "dipole": "free_space_half_wavelength_ft = 299792458 / (f_mhz * 1e6) / 2 / 0.3048; practical_estimate_ft = 468 / f_mhz",
+  "ohms": "E = I * R; P = E * I; solve any two of E, I, R, P",
+  "db": "dB = 10 * log10(power_ratio)"
+ }
+}

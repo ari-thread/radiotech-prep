@@ -1,0 +1,5 @@
+{
+  "siteOrigin": "https://radiotech-prep.pages.dev",
+  "siteName": "Radio Tech Field Prep",
+  "note": "Single source of the site origin. After changing it, run: python3 set_site_url.py"
+}

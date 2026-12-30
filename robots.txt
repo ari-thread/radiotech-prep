@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://radiotech-prep.pages.dev/sitemap.xml

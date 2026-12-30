@@ -1,0 +1,10 @@
+{
+  "name": "Radio Tech Field Prep — Technician Practice",
+  "short_name": "Radio Tech Prep",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0d1b2a",
+  "theme_color": "#0d1b2a",
+  "icons": [{ "src": "./favicon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }]
+}

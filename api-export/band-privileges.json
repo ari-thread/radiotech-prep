@@ -1,0 +1,152 @@
+{
+ "site": "radiotech-prep",
+ "source": {
+  "rules": "https://www.ecfr.gov/current/title-47/chapter-I/subchapter-D/part-97 (current as of 2026-12-28)",
+  "sections": [
+   "47 CFR 97.301",
+   "47 CFR 97.305",
+   "47 CFR 97.307(f)",
+   "47 CFR 97.313"
+  ],
+  "checked": "2026-12-30",
+  "region": "ITU Region 2"
+ },
+ "note": "FCC rules only. Voluntary band plans are not included.",
+ "technician": [
+  {
+   "band": "80 m",
+   "from_mhz": 3.525,
+   "to_mhz": 3.6,
+   "emissions": [
+    "CW"
+   ],
+   "max_pep_w": 200
+  },
+  {
+   "band": "40 m",
+   "from_mhz": 7.025,
+   "to_mhz": 7.125,
+   "emissions": [
+    "CW"
+   ],
+   "max_pep_w": 200
+  },
+  {
+   "band": "15 m",
+   "from_mhz": 21.025,
+   "to_mhz": 21.2,
+   "emissions": [
+    "CW"
+   ],
+   "max_pep_w": 200
+  },
+  {
+   "band": "10 m",
+   "from_mhz": 28,
+   "to_mhz": 28.3,
+   "emissions": [
+    "CW",
+    "RTTY",
+    "data"
+   ],
+   "max_pep_w": 200
+  },
+  {
+   "band": "10 m",
+   "from_mhz": 28.3,
+   "to_mhz": 28.5,
+   "emissions": [
+    "CW",
+    "phone (J3E, R3E)"
+   ],
+   "max_pep_w": 200
+  },
+  {
+   "band": "6 m",
+   "from_mhz": 50,
+   "to_mhz": 54,
+   "emissions": [
+    "CW",
+    "MCW, phone, image, RTTY, data from 50.1 MHz"
+   ],
+   "max_pep_w": 1500
+  },
+  {
+   "band": "2 m",
+   "from_mhz": 144,
+   "to_mhz": 148,
+   "emissions": [
+    "CW",
+    "MCW, phone, image, RTTY, data, test from 144.1 MHz"
+   ],
+   "max_pep_w": 1500
+  },
+  {
+   "band": "1.25 m",
+   "from_mhz": 222,
+   "to_mhz": 225,
+   "emissions": [
+    "CW",
+    "RTTY",
+    "data",
+    "test",
+    "MCW",
+    "phone",
+    "SS",
+    "image"
+   ],
+   "max_pep_w": 1500
+  },
+  {
+   "band": "70 cm",
+   "from_mhz": 420,
+   "to_mhz": 450,
+   "emissions": [
+    "CW",
+    "MCW",
+    "phone",
+    "image",
+    "RTTY",
+    "data",
+    "SS",
+    "test"
+   ],
+   "max_pep_w": 1500,
+   "note": "area limits in 97.313(f)"
+  },
+  {
+   "band": "33 cm",
+   "from_mhz": 902,
+   "to_mhz": 928,
+   "emissions": [
+    "CW",
+    "MCW",
+    "phone",
+    "image",
+    "RTTY",
+    "data",
+    "SS",
+    "test",
+    "pulse"
+   ],
+   "max_pep_w": 1500,
+   "note": "area limits in 97.313(g)"
+  },
+  {
+   "band": "23 cm",
+   "from_mhz": 1240,
+   "to_mhz": 1300,
+   "emissions": [
+    "CW",
+    "MCW",
+    "phone",
+    "image",
+    "RTTY",
+    "data",
+    "SS",
+    "test"
+   ],
+   "max_pep_w": 1500
+  }
+ ]
+}
