@@ -80,6 +80,9 @@ def page(slug, title, desc, kicker, h1, lede, body, faqs=(), scripts="", more=Tr
 </main>
 {FOOTER}
 {scripts}
+  <!-- Cloudflare Web Analytics -->
+  <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{{"token": "f214527b45974b1ab347b07a97c5fcac"}}' crossorigin="anonymous"></script>
+  <!-- End Cloudflare Web Analytics -->
 </body>
 </html>
 """

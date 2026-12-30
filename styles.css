@@ -401,3 +401,6 @@ button.link { background: none; border: 0; color: var(--accent); text-decoration
 .calc output, .calc .out { display: block; margin-top: 10px; font: 700 1.15rem/1.4 var(--mono); color: var(--accent); }
 .tag-law { color: var(--good); font-weight: 700; }
 .tag-vol { color: #ffc531; font-weight: 700; }
+
+/* Phone widths: wrap the section nav so no item is cut off at the edge. */
+@media (max-width: 700px) { .main-nav { flex-wrap: wrap; justify-content: flex-start; overflow-x: visible; row-gap: 0; column-gap: 6px; } }
