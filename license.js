@@ -22,16 +22,133 @@
     return !!(cfg.demo && cfg.demo.enabled && cfg.demo.key && (!cfg.demo.localOnly || isLocal(loc)));
   }
 
-  // Static hosting has no backend: this checks only the session ID format.
-  function stripeLicense(key, cfg) {
+  const LICENSE_API = "https://license.608fieldprep.com";
+  const DAY = 86400000;
+
+  function parseSession(value) {
+    let key = String(value || "").trim();
+    if (/^https?:\/\//i.test(key)) {
+      try { key = new URL(key).searchParams.get("session_id") || ""; }
+      catch (_) { key = ""; }
+    }
+    return key;
+  }
+
+  function tokenData(token) {
+    if (typeof token !== "string" || token.length > 2048) return null;
+    const parts = token.split(".");
+    if (parts.length !== 3 || parts[0] !== "lic1" || !parts.every((p, i) => i === 0 || /^[A-Za-z0-9_-]+$/.test(p))) return null;
+    try {
+      const raw = parts[1].replace(/-/g, "+").replace(/_/g, "/");
+      const bytes = Uint8Array.from(atob(raw), c => c.charCodeAt(0));
+      const data = JSON.parse(new TextDecoder().decode(bytes));
+      return data && data.v === 1 && typeof data.product === "string" && typeof data.email === "string" &&
+        typeof data.iat === "string" && !Number.isNaN(Date.parse(data.iat)) ? data : null;
+    } catch (_) { return null; }
+  }
+
+  // The server checks the signature. The browser keeps its verified result so
+  // previously unlocked buyers can continue studying without a connection.
+  async function licenseRequest(path, payload, cfg, options = {}) {
     const p = providerConfig(cfg);
-    if (p.provider !== "stripe" || !p.productId) {
-      return { ok: false, invalid: true, message: "Stripe checkout is not configured." };
+    const server = cfg.licenseApi || LICENSE_API;
+    try {
+      const fetchFn = options.fetch || root.fetch.bind(root);
+      const controller = typeof AbortController !== "undefined" ? new AbortController() : null;
+      const timer = controller ? setTimeout(() => controller.abort(), 20000) : null;
+      try {
+        const res = await fetchFn(server + path, {
+          method: "POST",
+          headers: { "Accept": "application/json", "Content-Type": "application/json" },
+          body: JSON.stringify(Object.assign({}, payload, { product: String(p.productId || "") })),
+          credentials: "omit",
+          cache: "no-store",
+          signal: controller ? controller.signal : undefined
+        });
+        let data = null;
+        try { data = await res.json(); } catch (_) { /* handled below */ }
+        if (res.status === 429) return { ok: false, network: true, message: "Too many attempts. Please wait a little while and try again." };
+        if (res.status >= 500 || !data) return { ok: false, network: true, message: "Purchase verification is temporarily unavailable. Please try again shortly." };
+        if (!res.ok || !data.ok) {
+          return {
+            ok: false,
+            invalid: res.status === 403 && ["invalid_license", "revoked", "invalid_purchase"].includes(data.code),
+            message: typeof data.error === "string" ? data.error : "The purchase could not be verified. Pro was not unlocked."
+          };
+        }
+        const info = tokenData(data.token);
+        if (!info || !p.productId || info.product !== String(p.productId) || data.product !== String(p.productId)) {
+          return { ok: false, network: true, message: "The license server returned an unexpected response. Try again." };
+        }
+        return { ok: true, license: { provider: "stripe", token: data.token, productId: String(p.productId), verifiedAt: Date.now() } };
+      } finally {
+        if (timer) clearTimeout(timer);
+      }
+    } catch (_) {
+      return { ok: false, network: true, message: "Could not reach the license server. Check your connection and try again." };
     }
-    if (typeof key !== "string" || key.length > 255 || !/^cs_[A-Za-z0-9_]+$/.test(key)) {
-      return { ok: false, invalid: true, message: "No valid checkout session was found. Pro was not unlocked." };
+  }
+
+  function restore(details, cfg, options = {}) {
+    const p = providerConfig(cfg);
+    if (p.provider !== "stripe" || !p.productId) return Promise.resolve({ ok: false, message: "Stripe checkout is not configured." });
+    const payload = { email: String(details.email || "").trim() };
+    if (details.session) payload.session_id = parseSession(details.session);
+    else payload.last4 = String(details.last4 || "").trim();
+    return licenseRequest("/restore", payload, cfg, options);
+  }
+
+  function checkLicense(lic, cfg, options = {}) {
+    const p = providerConfig(cfg);
+    // Upgrade licenses saved before server-side verification, but only after
+    // the server confirms the purchase with Stripe.
+    if (p.provider === "stripe" && lic && lic.provider === "stripe" && !lic.token &&
+        lic.key && String(lic.productId) === String(p.productId)) {
+      return verify(lic.key, cfg, options).then(res => {
+        if (res.ok) res.license.checkoutCode = lic.key;
+        return res;
+      });
     }
-    return { ok: true, license: { provider: "stripe", key, productId: String(p.productId), verifiedAt: Date.now() } };
+    if (p.provider !== "stripe") return verify(lic && lic.key, cfg, Object.assign({}, options, { recheck: true }));
+    if (!storedLicenseValid(lic, cfg, options.location || root.location)) {
+      return Promise.resolve({ ok: false, invalid: true, message: "Restore your purchase to unlock Pro in this browser." });
+    }
+    return licenseRequest("/check", { token: lic.token }, cfg, options);
+  }
+
+  function watch(options) {
+    let busy = false;
+    let first = true;
+    async function check() {
+      const lic = options.get();
+      const force = first;
+      first = false;
+      if (busy || !lic || lic.provider === "demo") return;
+      const age = Date.now() - Number(lic.verifiedAt || 0);
+      const valid = storedLicenseValid(lic, options.cfg, root.location);
+      if (!force && valid && age >= 0 && age < DAY) return;
+      if (root.navigator && root.navigator.onLine === false && valid) return;
+      busy = true;
+      try {
+        const res = await checkLicense(lic, options.cfg);
+        if (options.get() !== lic) return;
+        if (res.ok) {
+          if (lic.checkoutCode) res.license.checkoutCode = lic.checkoutCode;
+          options.set(res.license);
+        }
+        else if (res.invalid) options.set(null);
+      } finally { busy = false; }
+    }
+    if (root.addEventListener) {
+      root.addEventListener("online", check);
+      root.addEventListener("pageshow", check);
+      if (typeof document !== "undefined" && document.addEventListener) {
+        document.addEventListener("visibilitychange", () => {
+          if (document.visibilityState === "visible") check();
+        });
+      }
+    }
+    return check();
   }
 
   async function post(fetchFn, url, params) {
@@ -66,13 +183,12 @@
 
     const p = providerConfig(cfg);
     if (p.provider === "stripe") {
-      let session = key;
-      if (/^https?:\/\//i.test(key)) {
-        try { session = new URL(key).searchParams.get("session_id") || ""; }
-        catch (_) { session = ""; }
+      const session = parseSession(key);
+      if (!p.productId) return { ok: false, invalid: true, message: "Stripe checkout is not configured." };
+      if (session.length > 255 || !/^cs_[A-Za-z0-9_]+$/.test(session)) {
+        return { ok: false, invalid: true, message: "No valid checkout session was found. Pro was not unlocked." };
       }
-      const result = stripeLicense(session, cfg);
-      return result;
+      return licenseRequest("/verify", { session_id: session }, cfg, options);
     }
     try {
       if (p.provider === "gumroad") {
@@ -116,11 +232,21 @@
     if (!lic || !lic.provider) return false;
     if (lic.provider === "demo") return demoAllowed(cfg, loc) && lic.key === cfg.demo.key;
     const p = providerConfig(cfg);
-    if (lic.provider === "stripe" && !stripeLicense(lic.key, cfg).ok) return false;
+    if (lic.provider === "stripe") {
+      if (!lic.token && lic.key) {
+        // Saved before purchases were verified with Stripe. Keep it usable (including
+        // while the license server is unreachable) until the server checks it and
+        // either replaces it with a signed license or rejects it.
+        return typeof lic.key === "string" && lic.key.length <= 255 && /^cs_[A-Za-z0-9_]+$/.test(lic.key) &&
+          lic.provider === p.provider && !!p.productId && String(lic.productId) === String(p.productId);
+      }
+      const info = tokenData(lic.token);
+      if (!info || info.product !== String(p.productId || "")) return false;
+    }
     return lic.provider === p.provider && !!p.productId && String(lic.productId) === String(p.productId);
   }
 
-  const api = { verify, stripeLicense, storedLicenseValid, safeUrl, providerConfig, demoAllowed, isLocal };
+  const api = { verify, restore, checkLicense, watch, storedLicenseValid, safeUrl, providerConfig, demoAllowed, isLocal };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   else root.EPA_LICENSE = api;
 })(typeof window !== "undefined" ? window : globalThis);

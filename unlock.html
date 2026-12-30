@@ -12,20 +12,47 @@
 </head>
 <body>
   <header class="topbar"><div class="top-inner" style="padding-bottom:10px"><a class="brand" href="./index.html"><span class="brand-mark">RT</span><span>RADIO TECH FIELD PREP</span></a></div></header>
-  <main class="guide">
+  <main class="guide" data-store="radiotech-field-prep-v1" data-product-name="Radio Tech Pro">
     <p class="kicker">RADIO TECH FIELD PREP PRO</p>
     <h1 id="unlock-heading">Unlock Radio Tech Pro</h1>
     <p id="unlock-status" class="lede" role="status">Checking this browser…</p>
     <noscript><p>Enable JavaScript to unlock Radio Tech Pro in this browser.</p></noscript>
-    <section id="session-section" hidden>
-      <p>Radio Tech Pro is saved in this browser. To restore it here or move it to another browser, save the code below and enter it on this page.</p>
-      <form id="restore-form">
-        <label for="restore-code" id="restore-label">Checkout session code</label>
-        <div class="license-row">
-          <input id="restore-code" name="restore" autocomplete="off" autocapitalize="off" spellcheck="false" required>
-          <button class="btn" type="submit" id="restore-button">Restore Radio Tech Pro</button>
-        </div>
+    <section id="retry-section" hidden>
+      <button class="btn" type="button" id="retry-button">Try checking my purchase again</button>
+    </section>
+    <section id="session-section">
+      <div id="saved-code-section" hidden>
+        <details id="saved-code-details">
+          <summary>Save your checkout code for another device</summary>
+          <p>Keep this private code if you paid without a card, for example with Klarna or Cash App. You'll need it and your checkout email to restore access. To restore a card purchase on another device, your email and the last 4 digits of your card are enough.</p>
+          <label for="saved-code">Your checkout code</label>
+          <input id="saved-code" type="text" readonly>
+        </details>
+      </div>
+    </section>
+    <section id="restore" class="restore-panel" aria-labelledby="restore-heading">
+      <h2 id="restore-heading">Restore purchase on this device</h2>
+      <p>Already bought Radio Tech Pro? Enter the email you used at checkout and the last 4 digits of the card you paid with. No account is needed.</p>
+      <form id="email-restore-form" class="restore-form">
+        <label for="restore-email">Checkout email</label>
+        <input id="restore-email" name="email" type="email" inputmode="email" autocomplete="email" autocapitalize="off" spellcheck="false" maxlength="320" required>
+        <label for="restore-last4">Last 4 digits of your card</label>
+        <input id="restore-last4" name="last4" type="text" inputmode="numeric" autocomplete="off" pattern="[0-9]{4}" minlength="4" maxlength="4" placeholder="1234" required>
+        <button class="btn primary" type="submit" id="restore-email-button">Restore purchase</button>
       </form>
+      <details class="restore-alternative">
+        <summary>Didn't pay by card, or have a checkout code?</summary>
+        <p>Use your checkout email and the private code that starts with <code>cs_</code>. This code appears on this page right after you purchase, and you can save it here.</p>
+        <form id="restore-form" class="restore-form">
+          <label for="restore-code-email">Checkout email</label>
+          <input id="restore-code-email" name="email" type="email" inputmode="email" autocomplete="email" autocapitalize="off" spellcheck="false" maxlength="320" required>
+          <label for="restore-code" id="restore-label">Checkout code or return link</label>
+          <input id="restore-code" name="restore" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" required>
+          <p id="demo-note" class="fine" hidden>Local preview is enabled. You can enter the local demo key as the checkout code.</p>
+          <button class="btn" type="submit" id="restore-button">Restore with checkout code</button>
+        </form>
+      </details>
+      <p class="fine restore-privacy">To confirm a purchase, this page sends your checkout code, or your checkout email and the last 4 digits of your card, to the license service at license.608fieldprep.com, which checks it with Stripe. Nothing else from this browser is sent.</p>
     </section>
     <section class="actions">
       <a class="btn primary" href="./index.html">Continue studying →</a>

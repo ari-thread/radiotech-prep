@@ -136,7 +136,7 @@
       '<div class="price-card"><p class="kicker">FREE</p><h3>$0</h3><ul><li>10-question diagnostic across all ten subelements</li><li>' + freeCount + ' practice questions, four from each of the 35 groups</li><li>Review for missed free questions</li><li>All ' + Q.length + ' official questions and answers on the question bank page</li><li>Band plan, calculators, and study guides</li></ul><button class="btn wide" data-action="diagnostic">Take the diagnostic</button></div>' +
       '<div class="price-card featured"><p class="kicker">RADIO TECH PRO · ONE-TIME PURCHASE</p><h3>$' + CFG.price + ' <small>once, no subscription</small></h3><ul><li>All ' + Q.length + ' questions in the interactive practice app</li><li>Unlimited 35-question exam simulations with the 26-of-35 pass mark</li><li>Full missed-question review and weak-subelement review</li><li>Progress history</li></ul>' +
       (isPro() ? '<button class="btn wide" data-action="unlock">Manage Pro access</button>' : '<button class="btn primary wide" data-action="unlock">Unlock Radio Tech Pro</button>') +
-      '<p class="fine"><a href="./unlock.html">Already purchased? Restore Pro</a></p></div></div>' +
+      '<p class="fine"><a href="./unlock.html#restore">Already purchased? Restore Pro</a></p></div></div>' +
       '<p class="fine">Pro pays for the practice tools. The official questions themselves are published free by the NCVEC.</p></section>';
     html += '<div class="danger-zone"><button class="btn ghost small" data-action="reset">Reset study progress</button></div>';
     return html;
@@ -351,7 +351,7 @@
       body.innerHTML = '<p class="kicker">RADIO TECH PRO · ONE-TIME PURCHASE</p><h2 id="unlock-title">Unlock the full Technician prep</h2>' +
         '<p class="unlock-price">$' + CFG.price + ' <small>one payment · no subscription</small></p><ul><li>All ' + Q.length + ' questions in the interactive practice app</li><li>Unlimited 35-question exam simulations</li><li>Missed-question and weak-subelement review</li><li>Progress history</li></ul>' +
         (checkout ? '<a class="btn primary wide" href="' + esc(checkout) + '">Buy Radio Tech Pro for $' + CFG.price + ' →</a>' : '<div class="notice">Checkout is not available yet.</div>') +
-        '<p class="fine"><a href="./unlock.html">Already purchased? Restore Radio Tech Pro access</a></p><p class="fine">The official questions are published free by the NCVEC.</p>';
+        '<a class="btn wide restore-link" href="./unlock.html#restore">Already purchased? Restore purchase on this device</a>' + '<p class="fine">The official questions are published free by the NCVEC.</p>';
     }
     if (!dialog.open) dialog.showModal();
   }
@@ -424,7 +424,7 @@
       case "close-results": state.session = null; save(); go("home"); break;
       case "unlock": {
         const checkout = L.safeUrl(CFG.stripe.checkoutUrl);
-        if (checkout && !isPro() && t.id === "pro-button") { window.location.href = checkout; break; }
+        // Open the Pro screen so returning buyers can restore instead of paying again.
         openUnlock();
         break;
       }
@@ -452,5 +452,22 @@
   else if (["practice", "exam", "review", "weak", "history"].includes(initial)) view = initial;
   render();
 
+
+  // Recheck purchased licenses at most once a day when online. Keep offline access
+  // if the network is unavailable; remove access only if the server rejects it.
+  L.watch({
+    cfg: CFG,
+    get: () => state.license,
+    set: lic => {
+      const wasPro = isPro();
+      state.license = lic;
+      if (!lic && state.session && state.session.items.some(i => !BY_ID[i] || !BY_ID[i].free)) state.session = null;
+      save();
+      if (wasPro !== isPro()) {
+        if (!isPro() && view === 'session' && !state.session) go('home');
+        else render();
+      }
+    }
+  });
   window.RT_APP = { buildExam, isPro };
 })();

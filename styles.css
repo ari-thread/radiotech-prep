@@ -404,3 +404,22 @@ button.link { background: none; border: 0; color: var(--accent); text-decoration
 
 /* Phone widths: wrap the section nav so no item is cut off at the edge. */
 @media (max-width: 700px) { .main-nav { flex-wrap: wrap; justify-content: flex-start; overflow-x: visible; row-gap: 0; column-gap: 6px; } }
+
+/* Purchase restoration */
+.restore-panel { margin-top: 24px; padding: 20px; border: 1px solid var(--line); border-radius: 4px; background: var(--panel); scroll-margin-top: 16px; }
+.restore-form { display: grid; gap: 8px; max-width: 100%; }
+.restore-form label { display: block; font-weight: 650; margin-top: 6px; }
+.restore-form input, #saved-code {
+  display: block; width: 100%; min-width: 0; min-height: 46px; padding: 9px 12px;
+  font-size: 16px; background: var(--bg); color: var(--text); border: 1px solid #4a5259; border-radius: 3px;
+}
+.restore-form button { margin-top: 10px; }
+.restore-alternative, #saved-code-section details { margin-top: 20px; color: var(--muted); }
+.restore-alternative summary, #saved-code-section summary { cursor: pointer; color: var(--accent); padding: 8px 0; }
+.restore-alternative p, #saved-code-section p { margin-top: 8px; }
+.restore-link { display: block; margin-top: 12px; }
+#restore-status:empty { display: none; }
+@media (max-width: 480px) {
+  .restore-panel { padding: 16px; }
+  .restore-panel h2 { font-size: 1.3rem; }
+}
